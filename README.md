@@ -1,16 +1,6 @@
-# AH Virtual Phone Farm (Phase 2)
+# AH Virtual Phone Farm (Phase 1)
 
-Android app হলো control center, FastAPI backend চলে PC বা server-এ। **সব device MOCK (simulated)**, কোনো আসল emulator নয়।
-
-## Phase 2-তে নতুন (27 December 2026)
-- **Dashboard:** ডিভাইস search, status filter (All/Online/Offline/Busy), sort (নাম/status), pull-to-refresh; Stats কার্ডে "আজকের সম্পন্ন Task"; backend বন্ধ থাকলে Room cache "Cached" ব্যাজ সহ দেখায়।
-- **Bulk action:** একসাথে সব Online ডিভাইস Stop, সব Offline Start — confirm dialog সহ।
-- **Task template:** Quick Ping (High), Health Check (Normal, retry 1), Idle Wait (Low) — এক ট্যাপে তৈরি; task-এ priority ও retry count দেখায়।
-- **Device detail:** প্রতিটি ডিভাইসের task history ও লগ (নতুন API থেকে)।
-- **Backend:** `GET /api/stats`, `GET /api/devices/{id}/tasks`, `GET /api/devices/{id}/logs`; task-এ `priority` (low/normal/high) ও `retry_count` (0–10), queue-তে High আগে চলে; ৩০ দিনের পুরনো activity log auto-cleanup (startup + দিনে একবার)।
-- **Build:** Gradle 8.13, JDK 17, `kotlinOptions`-এর বদলে `compilerOptions` DSL; version 0.2.0 (versionCode 2)।
-- **WebSocket reconnect:** exponential backoff (1, 2, 4, 8, 16, 30 সেকেন্ড) আগেই ছিল — Phase 2-তে যাচাই করা হয়েছে, বদলাতে হয়নি।
-- বিস্তারিত: `UPGRADE-NOTES.md`, পরীক্ষা: `docs/TEST_REPORT.md` (Phase 2 সেকশন)।
+Android app হলো control center, FastAPI backend চলে PC বা server-এ। **Phase 1-এর সব device MOCK (simulated)**, কোনো আসল emulator নয়।
 
 ## Folder structure
 ```
